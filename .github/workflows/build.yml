@@ -14,9 +14,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Check google-services.json
+        run: test -f google-services.json || (echo "google-services.json is missing from the repo root" && exit 1)
       - run: npm install
       - run: mkdir -p www && cp index.html www/
       - run: npx cap add android
+      - name: Firebase config and fixed signing key
+        run: |
+          cp google-services.json android/app/google-services.json
+          sed -i '0,/^android {/s|^android {|android {\n    signingConfigs { debug { storeFile file("../../debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } }|' android/app/build.gradle
       - name: App icon
         run: |
           sudo apt-get install -y imagemagick

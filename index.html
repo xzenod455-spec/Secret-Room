@@ -662,7 +662,9 @@ const saveFr=()=>db.collection('users').doc(fu.uid).update({friends:FR});
 function lobUp(){if(LOB&&db)db.collection('lobbies').doc(LOB).set({open:!go,n:mpC.length+1,t:Date.now(),h:ACC.id}).catch(()=>{})}
 function lobDel(){clearInterval(LBT);if(LOB&&db){db.collection('lobbies').doc(LOB).delete().catch(()=>{});LOB=null}}
 function gInit(){const w=$('gW'),b=$('gbtn');b.innerHTML='';w.textContent='';if(typeof firebase=='undefined')return w.textContent='تعذّر تحميل Firebase. تأكد من الإنترنت.';if(!db)return w.textContent='Firebase غير مفعّل بعد: ضع إعدادات مشروعك في المتغير FBC داخل الملف.';const k=document.createElement('button');k.className='nb pri';k.style.justifyContent='center';k.textContent='تسجيل الدخول بحساب جوجل';k.onclick=gSign;b.appendChild(k)}
-function gSign(){const a=firebase.auth(),pr=new firebase.auth.GoogleAuthProvider();a.signInWithPopup(pr).catch(e=>{if(/popup|operation-not/.test(e.code))a.signInWithRedirect(pr);else{$('gW').textContent='فشل تسجيل الدخول: '+e.code;$('lgM').textContent='فشل تسجيل الدخول: '+e.code}})}
+const NATIVE=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+function gNative(){const fail=e=>{const m='فشل تسجيل الدخول: '+(e&&(e.message||e.code)||e);$('gW').textContent=m;$('lgM').textContent=m;$('pfW').textContent=m;$('glW').textContent=m};try{Capacitor.Plugins.FirebaseAuthentication.signInWithGoogle({skipNativeAuth:true}).then(r=>firebase.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential.idToken))).catch(fail)}catch(e){fail(e)}}
+function gSign(){if(NATIVE())return gNative();const a=firebase.auth(),pr=new firebase.auth.GoogleAuthProvider();a.signInWithPopup(pr).catch(e=>{if(/popup|operation-not/.test(e.code))a.signInWithRedirect(pr);else{$('gW').textContent='فشل تسجيل الدخول: '+e.code;$('lgM').textContent='فشل تسجيل الدخول: '+e.code}})}
 function lgShow(m){$('lg').style.display='flex';if(m)$('lgM').textContent=m}
 function lgHide(){$('lg').style.display='none'}
 $('lgB').onclick=()=>{if(typeof firebase=='undefined'||!db)return lgShow('تعذّر الاتصال بـ Firebase. تأكد من الإنترنت ثم أعد تحميل الصفحة.');gSign()};

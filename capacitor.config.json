@@ -1,1 +1,1 @@
-{"appId":"com.xzenod.secretroom","appName":"غرفة الأسرار","webDir":"www"}
+{"appId":"com.xzenod.secretroom","appName":"غرفة الأسرار","webDir":"www","plugins":{"FirebaseAuthentication":{"skipNativeAuth":true,"providers":["google.com"]}}}

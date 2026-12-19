@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "542025341523",
+    "project_id": "secret-room-play",
+    "storage_bucket": "secret-room-play.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:542025341523:android:4ff1b96da1c818b48b04a6",
+        "android_client_info": {
+          "package_name": "com.xzenod.secretroom"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "542025341523-0ue9hp7qf1tl0l6mvf48ldl6384ft62u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.xzenod.secretroom",
+            "certificate_hash": "fe9d726e0eda536204ac7d2ce3ace08573743b00"
+          }
+        },
+        {
+          "client_id": "542025341523-4m5tb589um90sbl80fstceqj2pgsne73.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTK6Z-HurDHv19NdeCXnDz5_sQC42qFVk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "542025341523-4m5tb589um90sbl80fstceqj2pgsne73.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
